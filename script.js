@@ -1,0 +1,58 @@
+import {users} from './data.js'
+
+const checkFormData = (username, password) =>
+    users.find(
+        (user) => user.email === username.value && user.passkey === password.value
+    );
+
+const showPassword = (event) => {
+    let isChecked = event.target.checked
+    let password = document.getElementById("password")
+    password.type = isChecked ? "text" : "password"
+}
+document.getElementById("showpass").addEventListener("change", showPassword)
+
+const validateForm = (event) => {
+    event.preventDefault();
+
+    let username = event.target.username
+    let password = event.target.password
+    let message = document.getElementById("user-msg")
+    let isSuccess = true
+
+    if(username.value === "" && password === ""){
+        message.innerHTML = "Please enter username and password"
+        username.style.borderColor = "red"
+        password.style.borderColor = "red"
+        isSuccess = false
+    } else if(username.value === "" && password.value !== "") {
+        message.innerHTML = "please enter username"
+        username.style.borderColor = "red"
+        password.style.borderColor = "lightgrey"
+        isSuccess = false
+    } else if(username.value !== "" && password.value ===""){
+        message.innerHTML = "Please enter password"
+        username.style.borderColor = "lightgrey"
+        password.style.borderColor = "red"
+        isSuccess = false
+    } else{
+        username.style.borderColor = "lightgrey"
+        password.style.borderColor = "lightgrey"
+
+        if(checkFormData(username,password)){
+            message.innerHTML = "Login Success"
+            isSuccess = true
+            window.location.href = "dashboard.html"
+
+        } else{
+            message.innerHTML = "Invalid username or password"
+            isSuccess = false
+        }
+    }
+
+    message.classList.remove("success","error")
+    message.classList.add(isSuccess ? "success" : "error");
+
+}
+
+document.getElementById("form").addEventListener("submit",validateForm)
